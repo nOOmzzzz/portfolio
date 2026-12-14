@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { X, Download, ExternalLink, FileText } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { portfolioContent } from "@/data/portfolio-data";
 
@@ -13,7 +12,7 @@ interface ResumeModalProps {
 export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   const { language } = useLanguage();
   const content = portfolioContent[language];
-  const { modal, personal } = content;
+  const { modal, identity } = content;
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -36,69 +35,58 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[999] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      
-      {/* Modal Card */}
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 font-mono"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={modal.title}
+    >
       <div
-        className="relative w-full max-w-4xl h-[85vh] rounded-[24px] bg-[#16181a] border border-[rgba(255,255,255,0.15)] flex flex-col overflow-hidden shadow-2xl"
+        className="relative w-full max-w-4xl h-[85dvh] bg-[#0c0c0c] border border-[#525252] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[rgba(255,255,255,0.1)] bg-[#0a0a0a]">
-          <div className="flex items-center gap-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#494fdf] text-white">
-              <FileText className="w-4 h-4" />
-            </span>
-            <div>
-              <h3 className="text-base font-semibold text-white">
-                {modal.title}
-              </h3>
-              <p className="text-xs text-[rgba(255,255,255,0.5)]">
-                {modal.subtitle}
-              </p>
-            </div>
+        <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-[#262626] text-xs">
+          <div className="truncate text-[#e5e5e5]">
+            <span className="text-[#4ade80]">$ open </span>
+            <span>CV_AxelOrd.pdf</span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3 shrink-0">
             <a
-              href={personal.resumeUrl}
+              href={identity.resumeUrl}
               download="CV_AxelOrd.pdf"
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[#ffffff] text-[#000000] text-xs font-semibold hover:bg-[#e2e2e7] transition-colors"
+              className="text-[#4ade80] hover:underline whitespace-nowrap"
             >
-              <Download className="w-3.5 h-3.5" />
-              <span>{modal.downloadBtn}</span>
+              [{modal.downloadBtn}]
             </a>
-
             <a
-              href={personal.resumeUrl}
+              href={identity.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-full text-[rgba(255,255,255,0.72)] hover:text-white hover:bg-white/5 transition-colors hidden sm:inline-flex"
-              title="Open in new tab"
+              className="text-[#a3a3a3] hover:text-white hover:underline hidden sm:inline whitespace-nowrap"
             >
-              <ExternalLink className="w-4 h-4" />
+              [{modal.openTabBtn}]
             </a>
-
             <button
+              type="button"
               onClick={onClose}
-              className="p-2 rounded-full text-[rgba(255,255,255,0.72)] hover:text-white hover:bg-white/10 transition-colors"
-              aria-label="Close"
+              className="text-[#e5e5e5] hover:text-[#4ade80] cursor-pointer"
+              aria-label={modal.closeLabel}
             >
-              <X className="w-5 h-5" />
+              [ESC / X]
             </button>
           </div>
         </div>
 
-        {/* Embedded PDF iframe */}
-        <div className="flex-1 w-full bg-[#000000]">
+        <div className="flex-1 w-full bg-[#0c0c0c]">
           <iframe
-            src={`${personal.resumeUrl}#toolbar=0`}
-            title="CV Axel Ordoñez"
+            src={`${identity.resumeUrl}#toolbar=0`}
+            title="CV Axel Randall Ordoñez Ricaldi"
             className="w-full h-full border-none"
           />
         </div>
       </div>
-
     </div>
   );
 }

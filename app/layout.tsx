@@ -1,38 +1,36 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Cascadia_Mono } from "next/font/google";
 import "./globals.css";
-import { portfolioContent } from "@/data/portfolio-data";
 
-const inter = Inter({
-  variable: "--font-inter",
+const cascadiaMono = Cascadia_Mono({
+  variable: "--font-cascadia-mono",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  fallback: ["Consolas", "Courier New", "monospace"],
 });
 
-const defaultContent = portfolioContent.en;
-
 export const metadata: Metadata = {
-  title: `${defaultContent.personal.name} — ${defaultContent.personal.role}`,
-  description: defaultContent.personal.tagline,
+  title: "Axel Randall Ordoñez Ricaldi | Ingeniería de Software",
+  description:
+    "Portafolio interactivo tipo consola de Axel Randall Ordoñez Ricaldi, estudiante de Ingeniería de Software (UPC) especializado en ASP.NET, DDD, Flutter y desarrollo Full Stack.",
   keywords: [
+    "Axel Ordoñez",
+    "Ingeniería de Software",
     "Software Engineer",
-    "Full Stack Developer",
-    "Mobile Developer",
+    "Full Stack",
     "Flutter",
     "Kotlin",
     "ASP.NET",
     "Domain-Driven Design",
-    "Vue",
-    "React",
-    "TypeScript",
     "UPC",
   ],
-  authors: [{ name: defaultContent.personal.fullName }],
+  authors: [{ name: "Axel Randall Ordoñez Ricaldi" }],
   openGraph: {
-    title: `${defaultContent.personal.name} — ${defaultContent.personal.role}`,
-    description: defaultContent.personal.tagline,
+    title: "Axel Randall Ordoñez Ricaldi | Ingeniería de Software",
+    description:
+      "Portafolio interactivo tipo consola: arquitectura DDD, desarrollo Full Stack y aplicaciones móviles.",
     type: "website",
-    locale: "en_US",
+    locale: "es_PE",
   },
 };
 
@@ -42,8 +40,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} scroll-smooth`}>
-      <body className="min-h-screen bg-[#000000] text-[#ffffff] font-sans antialiased selection:bg-[#494fdf] selection:text-white">
+    <html lang="es" className={cascadiaMono.variable}>
+      <body className="min-h-[100dvh] bg-[#0c0c0c] text-[#e5e5e5] font-mono antialiased selection:bg-[#e5e5e5] selection:text-[#0c0c0c]">
         {children}
       </body>
     </html>

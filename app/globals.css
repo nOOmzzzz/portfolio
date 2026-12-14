@@ -1,83 +1,67 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-cascadia-mono), "Cascadia Mono", Consolas, "Courier New", monospace;
+  --font-mono: var(--font-cascadia-mono), "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+
 :root {
-  --primary: #494fdf;
-  --primary-bright: #4f55f1;
-  --primary-deep: #3a40c4;
-  --on-primary: #ffffff;
-  --ink: #191c1f;
-  --body: #1f2226;
-  --charcoal: #3a3d40;
-  --mute: #505a63;
-  --ash: #5c5e60;
-  --stone: #8d969e;
-  --faint: #c9c9cd;
-  --on-dark: #ffffff;
-  --on-dark-mute: rgba(255, 255, 255, 0.72);
-  --canvas-light: #ffffff;
-  --canvas-dark: #000000;
-  --surface-soft: #f4f4f4;
-  --surface-card: #ffffff;
-  --surface-deep: #0a0a0a;
-  --surface-elevated: #16181a;
-  --hairline-light: #e2e2e7;
-  --hairline-dark: rgba(255, 255, 255, 0.12);
-  --hairline-strong: #191c1f;
-  --divider-soft: rgba(255, 255, 255, 0.06);
-  --accent-teal: #00a87e;
-  --accent-blue-link: #376cd5;
-  --accent-light-blue: #007bc2;
-  --accent-light-green: #428619;
-  --accent-warning: #ec7e00;
-  --accent-pink: #e61e49;
+  --term-bg: #0c0c0c;
+  --term-fg: #e5e5e5;
+  --term-muted: #8a8a8a;
+  --term-dim: #555555;
+  --term-border: #3a3a3a;
+  --term-border-active: #e5e5e5;
+  --term-accent: #4ade80;
+  --term-selection-bg: #e5e5e5;
+  --term-selection-fg: #0c0c0c;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
+html,
 body {
-  background-color: var(--canvas-dark);
-  color: var(--on-dark);
-  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--term-bg);
+  color: var(--term-fg);
+  font-family: var(--font-mono);
   overflow-x: hidden;
   margin: 0;
   padding: 0;
 }
 
-/* Typography display tight line-heights */
-.display-hero {
-  font-size: clamp(2.75rem, 7vw, 5.5rem);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  font-weight: 500;
+/* Classic block cursor blink */
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
 }
 
-.display-title {
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  font-weight: 500;
+.terminal-cursor {
+  animation: cursor-blink 1s steps(1, end) infinite;
 }
 
-.body-tracked {
-  letter-spacing: 0.015em;
+@media (prefers-reduced-motion: reduce) {
+  .terminal-cursor {
+    animation: none;
+  }
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 7px;
+/* Minimal raw terminal scrollbar */
+.term-scroll::-webkit-scrollbar {
+  width: 6px;
 }
 
-::-webkit-scrollbar-track {
-  background: #000000;
+.term-scroll::-webkit-scrollbar-track {
+  background: #0c0c0c;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #25282c;
-  border-radius: 4px;
+.term-scroll::-webkit-scrollbar-thumb {
+  background: #2e2e2e;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #3a3d40;
+.term-scroll::-webkit-scrollbar-thumb:hover {
+  background: #525252;
 }

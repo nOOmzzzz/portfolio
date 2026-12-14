@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 
-export type Language = "en" | "es";
+export type Language = "es" | "en";
 
 interface LanguageContextType {
   language: Language;
@@ -13,15 +13,18 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(() => {
-    if (typeof window !== "undefined") {
-      const savedLang = localStorage.getItem("preferred_lang");
-      if (savedLang === "es" || savedLang === "en") {
-        return savedLang;
+  const [language, setLanguageState] = useState<Language>("es");
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("preferred_lang");
+      if (saved === "en" || saved === "es") {
+        setLanguageState(saved);
       }
+    } catch {
+      // Ignore storage errors in restricted contexts
     }
-    return "en";
-  });
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -29,14 +32,15 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("preferred_lang", lang);
+    try {
+      window.localStorage.setItem("preferred_lang", lang);
+    } catch {
+      // Ignore storage errors
     }
   };
 
   const toggleLanguage = () => {
-    const nextLang = language === "en" ? "es" : "en";
-    setLanguage(nextLang);
+    setLanguage(language === "es" ? "en" : "es");
   };
 
   return (
@@ -53,4 +57,3 @@ export function useLanguage() {
   }
   return context;
 }
-
